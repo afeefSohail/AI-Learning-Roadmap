@@ -192,7 +192,7 @@ Days 16 to 20: an MCP server over my own UserAuth API.
 - Transport: Streamable HTTP, in Docker, healthy, runs as a non-root user.
 - Safety: no `userId` or token inputs, reads retried once and writes never, outcome-unknown errors, confirmation before delete, ownership enforced by the API.
 - Not there: OAuth, TLS, a remote client other than a static header.
-- Demo: Claude Code calling the tools, including a delete that asks first. [Demo demo of Claude using MCP Server.mov]
+- Demo: Claude Code calling the tools, including a delete that asks first. [Demo of Claude using MCP Server.mp4]
 
 ## Next (Day 21)
 
