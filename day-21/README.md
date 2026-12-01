@@ -12,7 +12,6 @@
 - Control flow [https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow]
 - Build and Command [https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command]
 - Configure Nodes [https://docs.langchain.com/oss/javascript/langgraph/graph-api-nodes]
-(Keep only the pages you actually opened, and add one line on what you took from each.)
 
 ## What I built
 - `hello-graph.ts`: a 3-node graph (`clean` → `classify` → `draft`) with no model call, so only the graph machinery is new. `runByHand()` runs the same three functions in a plain loop.
