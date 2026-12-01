@@ -20,6 +20,8 @@
   "homepage": "https://github.com/afeefSohail/AI-Learning-Roadmap#readme",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
     "@modelcontextprotocol/client": "^2.4.0",
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
