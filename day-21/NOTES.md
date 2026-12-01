@@ -1,10 +1,16 @@
 # Day 21 notes: Why graphs?
 
 ## Read before coding (about 45 min)
-1. LangGraph Graph API: https://docs.langchain.com/oss/javascript/langgraph/graph-api
-   Focus: State, Nodes, Edges, reducers, START/END, compile.
-2. LangGraph quickstart: https://docs.langchain.com/oss/javascript/langgraph/quickstart
-3. StateGraph reference: https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html
+- LangGraph Graph API: state, nodes, edges, reducers, START/END, compile [https://docs.langchain.com/oss/javascript/langgraph/graph-api#reducers]
+- LangGraph quickstart [https://docs.langchain.com/oss/javascript/langgraph/quickstart]
+- StateGraph reference [https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html]
+- Define Input and Out Schema [https://docs.langchain.com/oss/javascript/langgraph/graph-api-state#define-input-and-output-schemas]
+- Resetting a reducer field [https://docs.langchain.com/oss/javascript/langgraph/graph-api-state#resetting-a-reducer-field]
+- Define and Update State [https://docs.langchain.com/oss/javascript/langgraph/graph-api-state]
+- Control flow [https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow]
+- Build and Command [https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command]
+- Configure Nodes [https://docs.langchain.com/oss/javascript/langgraph/graph-api-nodes]
+
 Install: `npm i @langchain/langgraph @langchain/core zod` (needs zod 3.25+ or 4; your repo already has 4.6.7)
 
 ## Answer these before you run the code (your own words)
