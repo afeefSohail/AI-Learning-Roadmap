@@ -10,6 +10,7 @@
 - Control flow [https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow]
 - Build and Command [https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command]
 - Configure Nodes [https://docs.langchain.com/oss/javascript/langgraph/graph-api-nodes]
+- LangChain Reference Guide: [https://reference.langchain.com/javascript/langchain-langgraph]
 
 Install: `npm i @langchain/langgraph @langchain/core zod` (needs zod 3.25+ or 4; your repo already has 4.6.7)
 
