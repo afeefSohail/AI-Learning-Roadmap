@@ -1,7 +1,7 @@
 # Day 21 notes: Why graphs?
 
 ## Read before coding (about 45 min)
-- LangGraph Graph API: state, nodes, edges, reducers, START/END, compile [https://docs.langchain.com/oss/javascript/langgraph/graph-api#reducers]
+- LangGraph Graph API: state, nodes, edges, reducers, START/END, compile [https://docs.langchain.com/oss/javascript/langgraph/graph-api]
 - LangGraph quickstart [https://docs.langchain.com/oss/javascript/langgraph/quickstart]
 - StateGraph reference [https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html]
 - Define Input and Out Schema [https://docs.langchain.com/oss/javascript/langgraph/graph-api-state#define-input-and-output-schemas]

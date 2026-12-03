@@ -16,19 +16,19 @@ export const State = new StateSchema({
 });
 
 // 2. Nodes: each takes the whole state and returns only the fields it changes.
-export const clean: GraphNode<typeof State> = (s) => ({
-  message: s.message.trim().replace(/\s+/g, " "),
+export const clean: GraphNode<typeof State> = (state) => ({
+  message: state.message.trim().replace(/\s+/g, " "),
   trail: ["clean"],
 });
 
-export const classify: GraphNode<typeof State> = (s) => {
-  const m = s.message.toLowerCase();
-  const category = /refund|charge|invoice|payment/.test(m) ? "billing" : /crash|error|broken|bug/.test(m) ? "bug" : "other";
+export const classify: GraphNode<typeof State> = (state) => {
+  const message = state.message.toLowerCase();
+  const category = /refund|charge|invoice|payment/.test(message) ? "billing" : /crash|error|broken|bug/.test(message) ? "bug" : "other";
   return { category, trail: ["classify"] };
 };
 
-export const draft: GraphNode<typeof State> = (s) => ({
-  reply: `[${s.category}] Thanks for writing in. We received: "${s.message}"`,
+export const draft: GraphNode<typeof State> = (state) => ({
+  reply: `[${state.category}] Thanks for writing in. We received: "${state.message}"`,
   trail: ["draft"],
 });
 
@@ -43,18 +43,21 @@ export const graph = new StateGraph(State)
   .addEdge("draft", END)
   .compile();
 
-// 4. The same pipeline by hand. This is what you wrote on Day 7, minus the model.
+// 4. The same pipeline by hand. This is what we wrote on Day 7, minus the model.
 //    You must write the state merge yourself.
+// This TypeScript function (runByHand) is a manual dependency-free implementation of a state machine
+// showing the exact mechanics that LangGraph automates under the hood.
 type PlainState = { message: string; category: string; reply: string; trail: string[] };
 export function runByHand(message: string): PlainState {
-  let s: PlainState = { message, category: "other", reply: "", trail: [] };
+  let state: PlainState = { message, category: "other", reply: "", trail: [] };
   const steps = [clean, classify, draft] as const;
   for (const step of steps) {
-    const update = (step as unknown as (s: PlainState) => Partial<PlainState>)(s);
-    const { trail, ...rest } = update;
-    s = { ...s, ...rest, trail: trail ? s.trail.concat(trail) : s.trail };
+    const updatedNodeState = (step as unknown as (s: PlainState) => Partial<PlainState>)(state);
+    // Standard state channel (last write wins)
+    const { trail, ...rest } = updatedNodeState;
+    state = { ...state, ...rest, trail: trail ? state.trail.concat(trail) : state.trail };
   }
-  return s;
+  return state;
 }
 
 // Run it directly: npx tsx day-21/hello-graph.ts

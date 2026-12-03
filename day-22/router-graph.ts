@@ -17,23 +17,23 @@ export const State = new StateSchema({
 });
 
 // Node 1: decide the topic. It only writes state. It does NOT choose the next node.
-export const classify: GraphNode<typeof State> = (s) => {
-  const q = s.question.toLowerCase();
-  const topic: Topic = /\d+\s*[-+*/x]\s*\d+/.test(q) ? "math" : /\b(weather|rain|temperature|forecast)\b/.test(q) ? "weather" : /\b(time|date|day)\b/.test(q) ? "time" : "general";
+export const classify: GraphNode<typeof State> = (state) => {
+  const question = state.question.toLowerCase();
+  const topic: Topic = /\d+\s*[-+*/x]\s*\d+/.test(question) ? "math" : /\b(weather|rain|temperature|forecast)\b/.test(question) ? "weather" : /\b(time|date|day)\b/.test(question) ? "time" : "general";
   return { topic, trail: ["classify"] };
 };
 
 // The routing function: reads state, returns the NAME of the next node (or a key of the path map).
-export const routeByTopic = (s: typeof State.State): Topic => s.topic;
+export const routeByTopic = (state: typeof State.State): Topic => state.topic;
 
 // Three branch nodes.
-export const mathNode: GraphNode<typeof State> = (s) => {
-  const m = s.question.match(/(-?\d+(?:\.\d+)?)\s*([-+*/x])\s*(-?\d+(?:\.\d+)?)/);
-  if (!m) return { answer: "I could not find a calculation.", trail: ["math"] };
-  const a = Number(m[1]), b = Number(m[3]);
-  const op = m[2] === "x" ? "*" : m[2];
-  const value = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : b === 0 ? NaN : a / b;
-  return { answer: Number.isNaN(value) ? "Cannot divide by zero." : `${a} ${op} ${b} = ${value}`, trail: ["math"] };
+export const mathNode: GraphNode<typeof State> = (state) => {
+  const message = state.question.match(/(-?\d+(?:\.\d+)?)\s*([-+*/x])\s*(-?\d+(?:\.\d+)?)/);
+  if (!message) return { answer: "I could not find a calculation.", trail: ["math"] };
+  const a = Number(message[1]), b = Number(message[3]);
+  const operation = message[2] === "x" ? "*" : message[2];
+  const value = operation === "+" ? a + b : operation === "-" ? a - b : operation === "*" ? a * b : b === 0 ? NaN : a / b;
+  return { answer: Number.isNaN(value) ? "Cannot divide by zero." : `${a} ${operation} ${b} = ${value}`, trail: ["math"] };
 };
 
 // The clock is injectable so tests do not depend on today's date.
@@ -48,14 +48,14 @@ export const weatherNode: GraphNode<typeof State> = (s) => ({
   trail: ["weather"],
 });
 
-export const generalNode: GraphNode<typeof State> = (s) => ({
-  answer: `I do not have a specialist for that yet. You asked: "${s.question}"`,
+export const generalNode: GraphNode<typeof State> = (state) => ({
+  answer: `I do not have a specialist for that yet. You asked: "${state.question}"`,
   trail: ["general"],
 });
 
 // Both paths end here.
-export const finish: GraphNode<typeof State> = (s) => ({
-  answer: `[${s.topic}] ${s.answer}`,
+export const finish: GraphNode<typeof State> = (state) => ({
+  answer: `[${state.topic}] ${state.answer}`,
   trail: ["finish"],
 });
 
@@ -87,9 +87,9 @@ export function buildGraph(now?: () => Date) {
 export const graph = buildGraph();
 
 if (process.argv[1]?.endsWith("router-graph.ts")) {
-  for (const q of ["What is 12 x 7?", "What time is it?", "Will it rain tomorrow?", "Who wrote Hamlet?"]) {
-    const out = await graph.invoke({ question: q });
-    console.log(`${q}\n  -> ${out.answer}\n  trail: ${out.trail.join(" > ")}\n`);
+  for (const question of ["What is 12 x 7?", "What time is it?", "Will it rain tomorrow?", "Who wrote Hamlet?"]) {
+    const out = await graph.invoke({ question });
+    console.log(`${question}\n  -> ${out.answer}\n  trail: ${out.trail.join(" > ")}\n`);
   }
   console.log((await graph.getGraphAsync()).drawMermaid());
 }
