@@ -1,0 +1,23 @@
+# A separate Postgres just for agent memory. Start it with:
+#   docker compose -f day-24/docker-compose.yml up -d
+# Then put this in the repo-root .env (do not commit .env):
+#   DATABASE_URL=postgresql://agent:agent_dev_only@localhost:5434/agent_memory
+services:
+  agent-memory-db:
+    image: postgres:16
+    container_name: agent_memory_db
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent_dev_only   # local development only
+      POSTGRES_DB: agent_memory
+    ports:
+      - "127.0.0.1:5434:5432"            # localhost only, and not 5432 so it cannot clash with another Postgres
+    volumes:
+      - agent_memory_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent_memory"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  agent_memory_data:
