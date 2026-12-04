@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fakeModel } from "@langchain/core/testing";
 import { AIMessage, HumanMessage, ToolMessage } from "@langchain/core/messages";
-import { buildAgent, routeAfterAgent } from "./agent-graph.js";
-import { buildPrebuiltAgent } from "./prebuilt-agent.js";
-import { calculator, makeTimeTool, makeTools } from "./tools.js";
+import { buildAgent, routeAfterAgent } from "./agent-graph";
+import { buildPrebuiltAgent } from "./prebuilt-agent";
+import { calculator, makeTimeTool, makeTools } from "./tools";
 
 const fixedNow = () => new Date("2026-12-03T12:00:00Z"); // 17:00 in Lahore
 const tools = makeTools(fixedNow);

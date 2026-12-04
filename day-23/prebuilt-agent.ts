@@ -4,7 +4,7 @@
 import { createAgent } from "langchain";
 import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import type { StructuredToolInterface } from "@langchain/core/tools";
-import { SYSTEM_PROMPT } from "./agent-graph.js";
+import { SYSTEM_PROMPT } from "./agent-graph";
 
 export const buildPrebuiltAgent = (model: BaseChatModel, tools: StructuredToolInterface[]) =>
   createAgent({ model, tools, systemPrompt: SYSTEM_PROMPT });

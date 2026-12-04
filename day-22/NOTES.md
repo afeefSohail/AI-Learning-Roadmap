@@ -9,7 +9,7 @@
 3. Visualize a graph: https://docs.langchain.com/oss/javascript/langgraph/graph-api-visualize
    Focus: `getGraphAsync()`, `drawMermaid()`, and how a conditional edge looks.
 4. StateGraph reference (`addConditionalEdges` signature): https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html
-5. - StateGraph reference [https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html]
+5. StateGraph reference [https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html]
 
 ## Answer these before you run the code (your own words)
 1. In `router-graph.ts`, which function decides where the run goes next: the `classify` node or `routeByTopic`? What does each one return?

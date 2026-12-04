@@ -9,6 +9,8 @@
 3. `ToolNode` in the prebuilt reference:
    https://reference.langchain.com/javascript/langchain-langgraph/prebuilt
 4. Your own `day-07/agent.ts` (the loop you are rebuilding).
+5. LangGraph quickstart [https://docs.langchain.com/oss/javascript/langgraph/quickstart]
+
 Install: `npm i langchain @langchain/anthropic @langchain/core` (the graph packages you installed on Day 21 stay).
 
 ## Answer these before you run the code (your own words)
