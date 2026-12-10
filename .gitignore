@@ -6,3 +6,7 @@ day-09/generated
 
 # Ignore virtual environment folder for paython
 day-10/.venv
+
+.venv/
+__pycache__/
+.pytest_cache/
