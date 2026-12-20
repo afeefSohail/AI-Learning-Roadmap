@@ -12,9 +12,9 @@ import express, { type NextFunction, type Request, type Response } from "express
 import * as z from "zod";
 import { Command } from "@langchain/langgraph";
 import { HumanMessage } from "@langchain/core/messages";
-import { threadConfig } from "../day-26/approval-agent.js";
-import { toEvents } from "./events.js";
-import { formatEvent } from "./sse.js";
+import { threadConfig } from "../day-26/approval-agent";
+import { toEvents } from "./events";
+import { formatEvent } from "./sse";
 
 // Only what the server needs from a compiled graph. Tests pass in a stub for the cases a real graph cannot make.
 export type StreamableAgent = {
@@ -69,7 +69,9 @@ export function buildApp(agent: StreamableAgent) {
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Connection", "keep-alive");
     res.flushHeaders();
+    
     send(res, "start", { threadId });
+
     try {
       let paused = false;
       const config = { ...threadConfig(threadId), streamMode: ["updates", "messages"], signal: abort.signal };
@@ -129,8 +131,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [{ ChatAnthropic }, { MemorySaver }, { buildApprovalAgent }, { makeNoteTools, seedNotes }] = await Promise.all([
     import("@langchain/anthropic"),
     import("@langchain/langgraph"),
-    import("../day-26/approval-agent.js"),
-    import("../day-26/notes-tools.js"),
+    import("../day-26/approval-agent"),
+    import("../day-26/notes-tools"),
   ]);
   for (const path of [fileURLToPath(new URL("../.env", import.meta.url)), ".env"]) {
     try { process.loadEnvFile(path); } catch { /* not there: try the next place */ }
