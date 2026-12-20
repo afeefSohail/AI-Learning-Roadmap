@@ -7,8 +7,8 @@ import { fakeModel } from "@langchain/core/testing";
 import { AIMessage } from "@langchain/core/messages";
 import { buildApprovalAgent } from "../day-26/approval-agent.js";
 import { makeNoteTools, seedNotes } from "../day-26/notes-tools.js";
-import { converse } from "./client.js";
-import { scriptedModel } from "./fake-script.js";
+import { converse } from "./client";
+import { scriptedModel } from "./fake-script";
 import { buildApp, type StreamableAgent } from "./server.js";
 
 const store = seedNotes();

@@ -38,7 +38,7 @@ export function textOf(content: unknown): string {
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return String(content);
   return content
-    .filter((b): b is { type: "text"; text: string } => (b as { type?: string })?.type === "text")
-    .map((b) => b.text)
+    .filter((block): block is { type: "text"; text: string } => (block as { type?: string })?.type === "text")
+    .map((block) => block.text)
     .join("\n");
 }
