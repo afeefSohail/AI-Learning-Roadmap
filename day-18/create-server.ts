@@ -9,7 +9,7 @@ export const NAME_MAX = 100; // my choice for the tool. The API has no limit yet
 
 export const NOT_FOUND = "Photo not found, or you do not have permission to delete it.";
 export const CANNOT_ASK = "This client cannot ask the user for confirmation, so the photo was not deleted.";
-export const CANCELLED = "Deletion cancelled. The photo was not deleted.";
+export const CANCELLED = "The user declined to confirm this deletion, so the photo was not deleted. Do not offer to retry unless the user asks.";
 const unknownOutcome = (what: string, check: string) =>
   `The request failed and ${what} may or may not have happened. Do not call this tool again. ${check}`;
 

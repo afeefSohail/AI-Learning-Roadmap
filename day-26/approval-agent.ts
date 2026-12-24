@@ -9,7 +9,7 @@
 // The caller resumes the SAME thread with new Command({ resume: <decision> }).
 // The decision is an object: { action: "approve" } | { action: "reject", reason? } | { action: "edit", args }.
 // Anything else counts as a rejection. A gate that fails open is worse than no gate.
-import { Command, END, START, StateGraph, interrupt } from "@langchain/langgraph";
+import { Command, END, START, StateGraph, interrupt, isGraphBubbleUp } from "@langchain/langgraph";
 import type { BaseCheckpointSaver, GraphNode } from "@langchain/langgraph";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { AIMessage, SystemMessage, ToolMessage } from "@langchain/core/messages";
@@ -37,11 +37,12 @@ export function buildApprovalAgent(
   tools: StructuredToolInterface[],
   checkpointer?: BaseCheckpointSaver,
   dangerous: Set<string> = DANGEROUS,
+  systemPrompt: string = SYSTEM_PROMPT,
 ) {
   const modelWithTools = model.bindTools!(tools);
 
   const agent: GraphNode<typeof State> = async (s) => {
-    const reply = await modelWithTools.invoke([new SystemMessage(SYSTEM_PROMPT), ...s.messages]);
+    const reply = await modelWithTools.invoke([new SystemMessage(systemPrompt), ...s.messages]);
     return { messages: [reply] };
   };
 
@@ -72,6 +73,8 @@ export function buildApprovalAgent(
         try {
           result = (await byName.get(c.name)!.invoke(call)) as ToolMessage;
         } catch (e) {
+          // A tool can interrupt too (an MCP server asking its own question). That is not an error: let the pause through.
+          if (isGraphBubbleUp(e)) throw e;
           result = new ToolMessage({ tool_call_id: c.id!, name: c.name, status: "error", content: `Error: ${(e as Error).message}` });
         }
         if (isEdited) {
