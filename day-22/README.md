@@ -10,12 +10,14 @@
 ## What I built
 - `router-graph.ts`: a router graph. `classify` writes a `topic` into state. A conditional edge then sends the run to `math`, `time`, `weather` or `general`, and all four go to `finish`. No model call, so routing is the only new idea.
 - `router-graph.test.ts`: 10 tests (routing for 5 questions, math answers, an injected clock for the time node, the routing function alone, the classify node alone, the diagram edges).
+- `routing-cases.test.ts`: a golden set of 10 real questions with the route or routes each may take. Four fit two topics. Two are known misses, marked `todo`.
 - `routing-pitfalls.ts`: five ways conditional edges go wrong.
 - `router-diagram.mmd` and `router-diagram.png`: the diagram, generated from the compiled graph.
 
 ```bash
 npx tsx day-22/router-graph.ts
 npx tsx --test day-22/router-graph.test.ts
+npx tsx --test day-22/routing-cases.test.ts
 npx tsx day-22/routing-pitfalls.ts
 ```
 
@@ -80,13 +82,15 @@ In the test file, one new row in `cases` for "Will it rain tomorrow?", plus `"we
 - A fixed edge next to a conditional edge from the same node runs both branches in the same step. With a plain field that has no reducer, LangGraph raises `InvalidUpdateError`.
 - Without a path map, the diagram draws a dotted edge to every other node and to `__end__`, so it cannot show the real routes.
 - Adding a 4th topic touches 6 places in the graph file, but the routing function stays the same. The wiring is the work, not the decision logic.
+- The golden set found two misses in the rules. "What is the temperature on 12-5?" and "Is it going to rain at 5 x 3 pm?" go to `math`, because the math rule runs first and reads `12-5` and `5 x 3` as sums. A person means `weather`. On my Mac: 8 passed, 0 failed, 2 todo (`npx tsx --test day-22/routing-cases.test.ts`).
+- A path map only catches a name that does not exist. When a model does the routing it will mostly return a name that exists and is the wrong one, and the graph runs fine. So I keep real inputs with the routes each may take, and run them whenever the prompt changes. The questions that fit two topics accept either route and nothing else, because that is where it goes wrong first.
 - The three dotted edges in the first diagram were `classify` to `math`, `time` and `general`. With `weather` there are four.
 
 ## Errors I hit
 None. The `ERROR` lines that `routing-pitfalls.ts` prints are the expected output of the pitfall cases, not errors in my code.
 
 ## Not verified
-- The router is rules, not a model. Routing on a model's answer is a later day.
+- The router is rules, not a model. Routing on a model's answer is a later day. The golden set has only been run against the rules.
 - No loops yet: every path ends at `finish`. A conditional edge that goes back to an earlier node is what makes a real agent loop.
 - The `weather` branch does not call a weather service. It only returns a fixed answer.
 - `router-diagram.png` was made before `weather` existed, so it still shows three topics. `router-diagram.mmd` is up to date. Regenerate the PNG to match.

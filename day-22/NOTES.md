@@ -28,6 +28,7 @@
 ## Run
 npx tsx day-22/router-graph.ts
 npx tsx --test day-22/router-graph.test.ts
+npx tsx --test day-22/routing-cases.test.ts
 npx tsx day-22/routing-pitfalls.ts
 
 ## After running (fill in)
@@ -41,3 +42,6 @@ npx tsx day-22/routing-pitfalls.ts
   - Surprise: case 2. A wrong node name did not raise an error, it silently ended the run.
 - Which edges in the diagram are dotted? `classify -.-> math`, `classify -.-> time` and `classify -.-> general`. All other edges are solid.
 - Add a 4th topic (for example "weather") to the router. How many places did you edit? 6 places in `router-graph.ts`: the `Topic` enum, the `classify` rules, a new `weatherNode`, `.addNode("weather", ...)`, the path map entry, and `.addEdge("weather", "finish")`. `routeByTopic` needed no change.
+- A golden set for the router (`routing-cases.test.ts`). Ten real questions, each with the route or routes it may take. Four of them fit two topics and accept either of the two, for example "What day is it, and will it rain?" (time or weather). On my Mac: 8 passed, 0 failed, 2 reported as todo.
+  - The two todo cases are known misses. The rules read `12-5` as a subtraction and `5 x 3` as a multiplication, so "What is the temperature on 12-5?" and "Is it going to rain at 5 x 3 pm?" go to `math`, and a person means `weather`.
+  - Why I keep it: the path map only catches a name that does not exist. A model that returns a name that does exist but is the wrong one runs fine, so nothing fails. The set is what would show it. Run it every time the rules or a routing prompt change.
