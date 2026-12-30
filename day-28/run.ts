@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { ChatAnthropic } from "@langchain/anthropic";
 import { MemorySaver } from "@langchain/langgraph";
 import { HumanMessage } from "@langchain/core/messages";
-import { buildApprovalAgent, threadConfig } from "../day-26/approval-agent.js";
+import { buildApprovalAgent, threadConfig } from "../day-26/approval-agent";
 import { textOf } from "../day-26/drive.js";
 import { connectMcp, SYSTEM } from "./mcp-tools.js";
 import { driveMcp, parseApproval, parseConfirm } from "./elicit.js";

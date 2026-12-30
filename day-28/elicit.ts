@@ -2,7 +2,7 @@
 import { Command } from "@langchain/langgraph";
 import { createMCPElicitationResume } from "@langchain/mcp-adapters";
 import type { MCPElicitationInterrupt, MCPElicitationResponses } from "@langchain/mcp-adapters";
-import type { Decision } from "../day-26/approval-agent.js";
+import type { Decision } from "../day-26/approval-agent";
 
 export type Choice = "accept" | "decline" | "cancel";
 type Interrupt = { id?: string; value: unknown };
