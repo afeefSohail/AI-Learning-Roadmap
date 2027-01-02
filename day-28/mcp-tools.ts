@@ -2,7 +2,8 @@
 import { MCPAdapter } from "@langchain/mcp-adapters";
 import type { StructuredToolInterface } from "@langchain/core/tools";
 
-export const SYSTEM = "You manage the user's photos on the UserAuth service. Use the tools. Keep answers short.";
+export const SYSTEM =
+  "You manage the user's photos on the UserAuth service. Use the tools. Keep answers short.";
 
 export type McpMode = "auto" | "modern" | "legacy";
 
@@ -15,8 +16,11 @@ export type McpConnection = {
 };
 
 /** What the server said about a tool (readOnlyHint, destructiveHint, ...). The adapter puts it in tool.metadata.annotations. */
-export const annotationsOf = (tool: StructuredToolInterface): Record<string, unknown> =>
-  (tool as { metadata?: { annotations?: Record<string, unknown> } }).metadata?.annotations ?? {};
+export const annotationsOf = (
+  tool: StructuredToolInterface,
+): Record<string, unknown> =>
+  (tool as { metadata?: { annotations?: Record<string, unknown> } }).metadata
+    ?.annotations ?? {};
 
 /**
  * Which tools wait for a person. Fail closed: a tool is safe only when the server says readOnlyHint: true.
@@ -24,7 +28,11 @@ export const annotationsOf = (tool: StructuredToolInterface): Record<string, unk
  * Reading the tool objects returns the prefixed names, so nothing here can fall out of step with the adapter.
  */
 export function dangerousNames(tools: StructuredToolInterface[]): Set<string> {
-  return new Set(tools.filter((t) => annotationsOf(t).readOnlyHint !== true).map((t) => t.name));
+  return new Set(
+    tools
+      .filter((t) => annotationsOf(t).readOnlyHint !== true)
+      .map((t) => t.name),
+  );
 }
 
 /**
@@ -32,11 +40,16 @@ export function dangerousNames(tools: StructuredToolInterface[]): Set<string> {
  * This is the 1.x to 2.x trap: "delete_photo" was the name in 1.x and "userauth_delete_photo" is the name in 2.x.
  * Call it at start-up with every name a rule uses. It throws and lists the names that do exist.
  */
-export function assertRulesMatch(rules: Iterable<string>, tools: StructuredToolInterface[]): void {
+export function assertRulesMatch(
+  rules: Iterable<string>,
+  tools: StructuredToolInterface[],
+): void {
   const have = new Set(tools.map((t) => t.name));
   const unknown = [...rules].filter((r) => !have.has(r));
   if (unknown.length) {
-    throw new Error(`Approval rule(s) match no tool: ${unknown.join(", ")}. The tools are named: ${[...have].join(", ")}`);
+    throw new Error(
+      `Approval rule(s) match no tool: ${unknown.join(", ")}. The tools are named: ${[...have].join(", ")}`,
+    );
   }
 }
 
@@ -54,7 +67,13 @@ export type ConnectOptions = {
 export async function connectMcp(opts: ConnectOptions): Promise<McpConnection> {
   const server = opts.server ?? "userauth";
   const adapter = new MCPAdapter({
-    servers: { [server]: { url: opts.url, headers: { Authorization: `Bearer ${opts.token}` }, mode: opts.mode ?? "auto" } },
+    servers: {
+      [server]: {
+        url: opts.url,
+        headers: { Authorization: `Bearer ${opts.token}` },
+        mode: opts.mode ?? "auto",
+      },
+    },
   });
   const timeoutMs = opts.connectTimeoutMs ?? 10_000;
   let timer: NodeJS.Timeout | undefined;
@@ -77,7 +96,12 @@ export async function connectMcp(opts: ConnectOptions): Promise<McpConnection> {
         );
       }),
     ]);
-    return { adapter, tools, dangerous: dangerousNames(tools), close: () => adapter.close() };
+    return {
+      adapter,
+      tools,
+      dangerous: dangerousNames(tools),
+      close: () => adapter.close(),
+    };
   } catch (err) {
     // Not awaited: close() waits for the connection attempt that never finished, which takes the adapter's full 60 s.
     void adapter.close().catch(() => {});

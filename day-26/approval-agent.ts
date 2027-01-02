@@ -10,7 +10,7 @@
 // The decision is an object: { action: "approve" } | { action: "reject", reason? } | { action: "edit", args }.
 // Anything else counts as a rejection. A gate that fails open is worse than no gate.
 import { Command, END, START, StateGraph, interrupt, isGraphBubbleUp } from "@langchain/langgraph";
-import type { BaseCheckpointSaver, GraphNode } from "@langchain/langgraph";
+import type { BaseCheckpointSaver, GraphNode, NodePolicyOptions } from "@langchain/langgraph";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { AIMessage, SystemMessage, ToolMessage } from "@langchain/core/messages";
 import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
@@ -38,6 +38,8 @@ export function buildApprovalAgent(
   checkpointer?: BaseCheckpointSaver,
   dangerous: Set<string> = DANGEROUS,
   systemPrompt: string = SYSTEM_PROMPT,
+  // Day 30: retry and timeout policies per node. Nothing set means nothing changes: the first failure ends the run, as before.
+  policies: { agent?: NodePolicyOptions; tools?: NodePolicyOptions } = {},
 ) {
   const modelWithTools = model.bindTools!(tools);
 
@@ -106,9 +108,9 @@ export function buildApprovalAgent(
   };
 
   return new StateGraph(State)
-    .addNode("agent", agent)
+    .addNode("agent", agent, policies.agent)
     .addNode("approval", approval, { ends: ["tools", "agent"] })
-    .addNode("tools", new ToolNode(tools))
+    .addNode("tools", new ToolNode(tools), policies.tools)
     .addEdge(START, "agent")
     .addConditionalEdges("agent", makeRoute(dangerous), { approval: "approval", tools: "tools", [END]: END })
     .addEdge("tools", "agent")
